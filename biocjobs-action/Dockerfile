@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 # Default image for the BiocJobs action: the package, its dependencies and
 # BiocJobs on a Bioconductor base. The build context is the package source.
-ARG BASE_IMAGE=ghcr.io/bioconductor/bioconductor:3.24
+ARG BASE_IMAGE=ghcr.io/bioconductor/bioconductor:devel
 FROM ${BASE_IMAGE}
 
 # Dependencies are keyed on DESCRIPTION alone so source edits reuse the layer.
 COPY DESCRIPTION /tmp/pkg/DESCRIPTION
 RUN Rscript -e 'options(Ncpus = parallel::detectCores()); \
                 BiocManager::install("remotes", ask = FALSE, update = FALSE); \
-                remotes::install_deps("/tmp/pkg", dependencies = TRUE, upgrade = FALSE, repos = BiocManager::repositories())'
+                remotes::install_deps("/tmp/pkg", dependencies = TRUE, upgrade = FALSE, repos = c("https://bioc.r-universe.dev", BiocManager::repositories()))'
 
 # Until BiocJobs is on Bioconductor. The action passes its own ref, so the
 # image gets the BiocJobs of the action version in use. The archive download
