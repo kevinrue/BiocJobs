@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Default image for the BiocJobs action: the package, its dependencies and
 # BiocJobs on a Bioconductor base. The build context is the package source.
-ARG BASE_IMAGE=ghcr.io/bioconductor/bioconductor:devel
+ARG BASE_IMAGE=ghcr.io/bioconductor/bioconductor:3.24
 FROM ${BASE_IMAGE}
 
 # Dependencies are keyed on DESCRIPTION alone so source edits reuse the layer.
